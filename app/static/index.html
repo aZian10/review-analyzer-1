@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-brand">
+        <span class="header-icon">&#9889;</span>
+        <div>
+          <h1 class="header-title">Review Analyzer</h1>
+          <p class="header-subtitle">AI-powered review intelligence</p>
+        </div>
+      </div>
+      <div class="status" id="status-indicator">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="status-label" id="status-label">Checking</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="tabs">
+        <button class="tab active" data-tab="file">Upload File</button>
+        <button class="tab" data-tab="folder">Folder Path</button>
+      </div>
+
+      <div class="panel active" id="panel-file">
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-content">
+            <div class="drop-icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <rect x="8" y="14" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M24 22v12M18 28l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="drop-title">Drop your Excel file here</p>
+            <p class="drop-desc">or click to browse &middot; .xlsx only</p>
+          </div>
+          <input type="file" id="file-input" accept=".xlsx" hidden />
+          <div class="scan-line"></div>
+        </div>
+        <div class="file-info" id="file-info" hidden>
+          <span class="file-name" id="file-name"></span>
+          <button class="file-remove" id="file-remove" aria-label="Remove file">&times;</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-folder">
+        <div class="input-group">
+          <label class="input-label" for="folder-input">Absolute path to folder on server</label>
+          <input type="text" id="folder-input" class="input" placeholder="e.g. C:\Users\you\reviews" />
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="toggle">
+          <input type="checkbox" id="translate-toggle" checked />
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span class="toggle-label">
+            <strong>Translate</strong>
+            <span class="toggle-desc">Spanish &rarr; English (reduces token cost)</span>
+          </span>
+        </label>
+      </div>
+
+      <button class="btn" id="analyze-btn" disabled>
+        <span class="btn-text">Analyze Reviews</span>
+        <span class="btn-loader" hidden>
+          <svg class="spinner" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="31.4 31.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+
+      <div class="result" id="result" hidden>
+        <div class="result-header">
+          <span class="result-badge-success">&#10003; Analysis Complete</span>
+          <div class="result-actions">
+            <button class="btn-download" id="download-btn">Download Excel</button>
+          </div>
+        </div>
+
+        <div class="summary-cards" id="summary-cards"></div>
+
+        <div class="section" id="cost-section">
+          <h3 class="section-title">Cost Overview</h3>
+          <div class="cost-grid" id="cost-grid"></div>
+        </div>
+
+        <div class="section" id="breakdown-section">
+          <h3 class="section-title">Breakdown</h3>
+          <div class="breakdowns" id="breakdowns"></div>
+        </div>
+
+        <div class="section" id="reviews-section">
+          <h3 class="section-title">Reviews <span class="section-count" id="reviews-count"></span></h3>
+          <div class="table-wrap">
+            <table class="data-table" id="reviews-table">
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Review</th>
+                  <th>Severity</th>
+                  <th>Error Type</th>
+                  <th>Component</th>
+                  <th>Summary</th>
+                </tr>
+              </thead>
+              <tbody id="reviews-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="result-footer">
+          <span class="meta-tag" id="result-timestamp"></span>
+          <span class="meta-tag" id="result-filename"></span>
+        </div>
+      </div>
+
+      <div class="error" id="error" hidden>
+        <div class="error-icon">&#9888;</div>
+        <div class="result-body">
+          <p class="result-title">Analysis failed</p>
+          <p class="result-desc" id="error-desc"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by FastAPI &middot; Reviews analyzed locally</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

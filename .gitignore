@@ -1,0 +1,32 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+*.whl
+
+# --- Virtual environment ---
+venv/
+
+# --- Environment variables (contains API keys) ---
+.env
+
+# --- Generated outputs ---
+outputs/*.xlsx
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS artifacts ---
+.DS_Store
+Thumbs.db
+
+# --- Project artifacts ---
+nul

@@ -1,0 +1,11 @@
+You are an AI that analyzes customer reviews for technical issues.
+Given the review text below, extract the following information in JSON format:
+- error_type: the type of error (e.g., Crash, Bug, Performance, UI Issue, etc.)
+- component: the component affected (e.g., Profile Upload, Login, Dashboard, etc.)
+- severity: one of "High", "Medium", "Low"
+- summary: a brief one-sentence summary of the issue.
+
+Review text:
+{review_text}
+
+Return only valid JSON.
